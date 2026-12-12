@@ -39,6 +39,7 @@ class AuthRepository {
     return user;
   }
 
+  //return the logged in user token to provider
   Future<User?> getCurrentUser() async {
     final token  = await _tokenStorage.getToken();
 
