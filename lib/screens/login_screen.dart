@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:unimate_app/providers/auth_provider.dart';
+import 'package:unimate_app/screens/dashboard_screen.dart';
+import 'package:unimate_app/screens/main_screen.dart';
 import 'package:unimate_app/screens/register_screen.dart';
 
 // Login screen with changing state
@@ -139,6 +141,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                     const SnackBar(
                                       content: Text('Login successful'),
                                     ),
+                                  );
+                                  Navigator.pushReplacement( //replace the current screen
+                                      context, MaterialPageRoute(
+                                      builder: (context) => MainScreen()),
                                   );
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(

@@ -4,17 +4,27 @@ import 'package:unimate_app/core/api_constants.dart';
 import 'package:unimate_app/core/app_theme.dart';
 import 'package:unimate_app/providers/auth_provider.dart';
 import 'package:unimate_app/screens/login_screen.dart';
+import 'package:unimate_app/screens/main_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+// main method
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized(); //initialize flutter
+  final authProvider = AuthProvider();
+  final isLoggedIn = await authProvider.loadCurrentUser(); //get the current user boolean value
+
+  runApp(MyApp(isLoggedIn: isLoggedIn)); //start the application
 }
 
+
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isLoggedIn;
+
+  const MyApp({super.key, required this.isLoggedIn});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+
     return MultiProvider( //wraps whole app
         providers: [
           ChangeNotifierProvider(create: (context) => AuthProvider())
@@ -22,7 +32,9 @@ class MyApp extends StatelessWidget {
         child : MaterialApp(
           title: appName,
           theme: AppTheme.lightTheme,
-          home: const LoginScreen(),
+          home: isLoggedIn //if user already login navigate to main screen
+              ? const MainScreen()
+              : const LoginScreen(),
           debugShowCheckedModeBanner: false,
         )
     );
