@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:unimate_app/core/api_constants.dart';
 import 'package:unimate_app/core/app_theme.dart';
+import 'package:unimate_app/providers/assignment_provider.dart';
 import 'package:unimate_app/providers/auth_provider.dart';
 import 'package:unimate_app/providers/dashboard_provider.dart';
 import 'package:unimate_app/screens/login_screen.dart';
@@ -29,7 +30,8 @@ class MyApp extends StatelessWidget {
     return MultiProvider( //wraps whole app
         providers: [
           ChangeNotifierProvider.value(value: authProvider), //loaded user
-          ChangeNotifierProvider(create: (context) => DashboardProvider())
+          ChangeNotifierProvider(create: (context) => DashboardProvider()),
+          ChangeNotifierProvider(create: (context) => AssignmentProvider())
         ],
         child : MaterialApp(
           title: appName,
