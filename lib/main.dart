@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:unimate_app/core/api_constants.dart';
 import 'package:unimate_app/core/app_theme.dart';
 import 'package:unimate_app/providers/auth_provider.dart';
+import 'package:unimate_app/providers/dashboard_provider.dart';
 import 'package:unimate_app/screens/login_screen.dart';
 import 'package:unimate_app/screens/main_screen.dart';
 
@@ -12,22 +13,23 @@ Future<void> main() async {
   final authProvider = AuthProvider();
   final isLoggedIn = await authProvider.loadCurrentUser(); //get the current user boolean value
 
-  runApp(MyApp(isLoggedIn: isLoggedIn)); //start the application
+  runApp(MyApp(isLoggedIn: isLoggedIn, authProvider:authProvider)); //start the application
 }
 
 
 class MyApp extends StatelessWidget {
   final bool isLoggedIn;
+  final AuthProvider authProvider;
 
-  const MyApp({super.key, required this.isLoggedIn});
+  const MyApp({super.key, required this.isLoggedIn,  required this.authProvider,});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-
     return MultiProvider( //wraps whole app
         providers: [
-          ChangeNotifierProvider(create: (context) => AuthProvider())
+          ChangeNotifierProvider.value(value: authProvider), //loaded user
+          ChangeNotifierProvider(create: (context) => DashboardProvider())
         ],
         child : MaterialApp(
           title: appName,

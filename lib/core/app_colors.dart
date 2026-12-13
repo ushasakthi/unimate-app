@@ -19,5 +19,10 @@ class AppColors {
   static const Color mediumPriority = Color(0xFFD97706);
   static const Color highPriority = Color(0xFFDC2626);
 
+  static const Color success = Color(0xFF16A34A);
+  static const Color warning = Color(0xFFD97706);
+  static const Color neutral = Color(0xFF6B7280);
+  static const Color progressBackground = Color(0xFFE5E7EB);
+
 
 }
