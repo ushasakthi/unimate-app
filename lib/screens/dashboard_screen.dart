@@ -50,6 +50,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(provider.errorMessage!),
+                    const SizedBox(height: 12),
                     ElevatedButton(
                       onPressed: () {
                         provider.loadDashboardStats();

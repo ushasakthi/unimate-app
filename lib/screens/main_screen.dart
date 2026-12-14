@@ -45,8 +45,8 @@ class _MainScreenState extends State<MainScreen> {
         selectedItemColor: AppColors.primary,
         onTap: _onItemTapped,
       ),
-      //+ button not in profile
-      floatingActionButton: _selectedIndex != 2 ? FloatingActionButton(
+      //+ button not in profile in assignment added
+      floatingActionButton: _selectedIndex == 0 ? FloatingActionButton(
         onPressed: () {
           Navigator.push(
               context, MaterialPageRoute(
