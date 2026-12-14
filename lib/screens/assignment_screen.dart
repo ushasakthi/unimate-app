@@ -254,6 +254,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
           ),
 
           confirmDismiss: (direction) async {
+            if (provider.isSaving) return false;
             final confirmed = await _confirmDelete(assignment); //get user response
             if (!confirmed || !mounted) {return false;} //stop process if user cancel or screen not alive
 
@@ -275,7 +276,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    provider.errorMessage ?? 'Failed to delete assignment',
+                    provider.saveError ?? 'Failed to delete assignment',
                   ),
                 ),
               );

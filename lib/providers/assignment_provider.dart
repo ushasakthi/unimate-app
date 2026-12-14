@@ -14,6 +14,10 @@ class AssignmentProvider with ChangeNotifier{
   bool _isLoading = false;
   String? _errorMessage;
 
+  // state for create, update delete
+  bool _isSaving = false;
+  String? _saveError;
+
   String _search = '';
   String _status = '';
   String _priority = '';
@@ -28,6 +32,9 @@ class AssignmentProvider with ChangeNotifier{
 
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+
+  bool get isSaving => _isSaving;
+  String? get saveError => _saveError;
 
   //when dropdown values change load assignents
   Future<void> setSearch(String search) async {
@@ -84,8 +91,8 @@ class AssignmentProvider with ChangeNotifier{
   //create assignment
   Future<bool> createAssignment(String title, String moduleName, String description,
       String startDate, String deadline, String? targetFinishDate, String priority) async {
-    _isLoading = true;
-    _errorMessage = null;
+    _isSaving = true;
+    _saveError = null;
     notifyListeners(); //loading has started
 
     try {
@@ -93,10 +100,10 @@ class AssignmentProvider with ChangeNotifier{
       await getAllAssignments();
       return true;
     } catch(e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
-      _isLoading = false;
+      _isSaving = false;
       notifyListeners(); //loading has finished, rebuild again
     }
   }
@@ -104,8 +111,8 @@ class AssignmentProvider with ChangeNotifier{
   //update assignment
   Future<bool> updateAssignment(String id, String title, String moduleName, String description,
       String startDate, String deadline, String? targetFinishDate, String priority) async {
-    _isLoading = true;
-    _errorMessage = null;
+    _isSaving = true;
+    _saveError = null;
     notifyListeners(); //loading has started
 
     try {
@@ -113,10 +120,10 @@ class AssignmentProvider with ChangeNotifier{
       await getAllAssignments();
       return true;
     } catch(e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
-      _isLoading = false;
+      _isSaving = false;
       notifyListeners(); //loading has finished, rebuild again
     }
   }
@@ -124,8 +131,8 @@ class AssignmentProvider with ChangeNotifier{
 
   //update assignment status
   Future<bool> updateAssignmentStatus(String id, String status) async {
-    _isLoading = true;
-    _errorMessage = null;
+    _isSaving = true;
+    _saveError = null;
     notifyListeners(); //loading has started
 
     try {
@@ -133,10 +140,10 @@ class AssignmentProvider with ChangeNotifier{
       await getAllAssignments();
       return true;
     } catch(e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
-      _isLoading = false;
+      _isSaving = false;
       notifyListeners(); //loading has finished, rebuild again
     }
   }
@@ -144,8 +151,8 @@ class AssignmentProvider with ChangeNotifier{
 
   //delete status
   Future<bool> deleteAssignment(String id) async {
-    _isLoading = true;
-    _errorMessage = null;
+    _isSaving = true;
+    _saveError = null;
     notifyListeners(); //loading has started
 
     try {
@@ -157,10 +164,10 @@ class AssignmentProvider with ChangeNotifier{
       }
       return true;
     } catch(e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
-      _isLoading = false;
+      _isSaving = false;
       notifyListeners(); //loading has finished, rebuild again
     }
   }
