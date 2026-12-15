@@ -7,6 +7,7 @@ import 'package:unimate_app/providers/auth_provider.dart';
 import 'package:unimate_app/providers/dashboard_provider.dart';
 import 'package:unimate_app/screens/login_screen.dart';
 import 'package:unimate_app/screens/main_screen.dart';
+import 'package:unimate_app/providers/sync_provider.dart';
 
 // main method
 Future<void> main() async {
@@ -31,7 +32,8 @@ class MyApp extends StatelessWidget {
         providers: [
           ChangeNotifierProvider.value(value: authProvider), //loaded user
           ChangeNotifierProvider(create: (context) => DashboardProvider()),
-          ChangeNotifierProvider(create: (context) => AssignmentProvider())
+          ChangeNotifierProvider(create: (context) => AssignmentProvider()),
+          ChangeNotifierProvider(create: (context) => SyncProvider())
         ],
         child : MaterialApp(
           title: appName,

@@ -18,7 +18,7 @@ class AssignmentDetailsScreen extends StatefulWidget {
 
   // open details screen with provider instance
   static Future<void> open(BuildContext context, Assignment assignment) async {
-    if (assignment.sId == null) return;
+    if (assignment.assignmentId == null) return;
 
     await Navigator.push(
       context,
@@ -193,6 +193,12 @@ class _AssignmentDetailsScreenState extends State<AssignmentDetailsScreen> {
 
   // tabs for tasks and references
   Widget _buildTabs() {
+    //tasks and references require a server ID
+    if (_assignment.sId == null) {
+      return const Center(
+        child: Text('Sync this assignment first'),
+      );
+    }
     return DefaultTabController(
       length: 2,
       child: Column(
@@ -248,7 +254,7 @@ class _AssignmentDetailsScreenState extends State<AssignmentDetailsScreen> {
 
   //deletion
   Future<void> _deleteAssignment() async {
-    final id = _assignment.sId;
+    final id = _assignment.assignmentId;
     if (id == null) return;
 
     final provider = context.read<AssignmentProvider>();
@@ -306,7 +312,7 @@ class _AssignmentDetailsScreenState extends State<AssignmentDetailsScreen> {
 
   //mark as submit status mannualy
   Future<void> _updateStatus() async {
-    final id = _assignment.sId;
+    final id = _assignment.assignmentId;
     if (id == null) return;
 
     final provider = context.read<AssignmentProvider>();

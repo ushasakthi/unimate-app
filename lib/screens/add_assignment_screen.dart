@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:unimate_app/models/assignment.dart';
 import 'package:unimate_app/providers/assignment_provider.dart';
 import 'package:unimate_app/providers/dashboard_provider.dart';
+import 'package:unimate_app/providers/sync_provider.dart';
 
 class AddAssignmentScreen extends StatefulWidget {
   //for edit purpose
@@ -79,7 +80,7 @@ class _AddAssignmentScreenState extends State<AddAssignmentScreen> {
     //create / update
     if (isEditMode) {
       success = await provider.updateAssignment(
-        widget.assignment!.sId!,
+        widget.assignment!.assignmentId!,
         title,
         moduleName,
         description,
@@ -102,8 +103,9 @@ class _AddAssignmentScreenState extends State<AddAssignmentScreen> {
 
     if (!mounted) return; //check screen still alive
 
-    if (success) { // if scuess refresh dashboard stats
+    if (success) { // if scuess refresh dashboard stats and pending unsync assignments
       context.read<DashboardProvider>().loadDashboardStats();
+      context.read<SyncProvider>().loadPendingCount();
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

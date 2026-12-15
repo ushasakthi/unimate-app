@@ -244,7 +244,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
 
         //allow user to delete
         return Dismissible(
-          key: ValueKey(assignment.sId), //seleted assignment id
+          key: ValueKey(assignment.assignmentId), //seleted assignment id
           direction: DismissDirection.endToStart, //right to left swipe
 
           background: Container(
@@ -259,7 +259,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
             final confirmed = await _confirmDelete(assignment); //get user response
             if (!confirmed || !mounted) {return false;} //stop process if user cancel or screen not alive
 
-            final id = assignment.sId;
+            final id = assignment.assignmentId;
             if (id == null) {return false;} //get assignment id, if not stop
 
             final success = await provider.deleteAssignment(id); //call deletion

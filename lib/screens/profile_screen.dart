@@ -4,10 +4,27 @@ import 'package:unimate_app/core/app_colors.dart';
 import 'package:unimate_app/providers/assignment_provider.dart';
 import 'package:unimate_app/providers/auth_provider.dart';
 import 'package:unimate_app/providers/dashboard_provider.dart';
+import 'package:unimate_app/providers/sync_provider.dart';
 import 'package:unimate_app/screens/login_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    //load pending assignment count after the screen is open
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<SyncProvider>().loadPendingCount();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,34 +88,70 @@ class ProfileScreen extends StatelessWidget {
 
   //synchronisation status card
   Widget _buildSyncStatus() {
-    return Card(
-      elevation: 0,
-      color: AppColors.progressBackground,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Sync status',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+    return Consumer<SyncProvider>( //listen for changes in sync state
+      builder: (context, provider, child) {
+        return Card(
+          elevation: 0,
+          color: AppColors.progressBackground,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Sync status',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text('${provider.pendingCount} pending assignments'), //show pending count
+                const SizedBox(height: 12),
+                SizedBox( //sunc button
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: provider.isSyncing
+                        ? null
+                        : () => _syncNow(context),
+                    icon: const Icon(Icons.sync),
+                    label: Text(
+                      provider.isSyncing ? 'Syncing...' : 'Sync now',
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            //sync code
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: null,
-                icon: const Icon(Icons.sync),
-                label: const Text('Sync now'),
-              ),
-            ),
-          ],
+          ),
+        );
+      },
+    );
+  }
+
+  //manually synchronise pending assignments
+  Future<void> _syncNow(BuildContext context) async {
+    final provider = context.read<SyncProvider>();
+    final success = await provider.syncNow(); //start sync
+
+    if (!context.mounted) return;
+
+    //refresh assignment list and dashboard after sync
+    if (success) {
+      context.read<AssignmentProvider>().getAllAssignments();
+      context.read<DashboardProvider>().loadDashboardStats();
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          success
+              ? 'Synchronisation completed'
+              : provider.errorMessage ?? 'Synchronisation failed',
         ),
       ),
     );
   }
+
 
   //logout button
   Widget _buildLogoutButton(BuildContext context) {

@@ -1,9 +1,14 @@
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:unimate_app/core/app_colors.dart';
+import 'package:unimate_app/providers/assignment_provider.dart';
+import 'package:unimate_app/providers/dashboard_provider.dart';
+import 'package:unimate_app/providers/sync_provider.dart';
 import 'package:unimate_app/screens/add_assignment_screen.dart';
 import 'package:unimate_app/screens/assignment_screen.dart';
 import 'package:unimate_app/screens/dashboard_screen.dart';
 import 'package:unimate_app/screens/profile_screen.dart';
+import 'package:unimate_app/services/connectivity_service.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -15,6 +20,44 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   //https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html
   int _selectedIndex = 0;
+
+  //service to monitor network changes
+  final ConnectivityService _connectivityService = ConnectivityService();
+
+  @override
+  void initState() {
+    super.initState();
+    _connectivityService.startListening(() async {
+      if (!mounted) return;
+
+      //sync pending assignments when network connection is available
+      final success = await context.read<SyncProvider>().syncNow();
+
+      if (!mounted || !success) return;
+
+      //refresh assignment list and dashboard after successful sync
+      context.read<AssignmentProvider>().getAllAssignments();
+      context.read<DashboardProvider>().loadDashboardStats();
+    });
+
+    //sync pending assignments when the app opens
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+
+      final success = await context.read<SyncProvider>().syncNow();
+
+      if (!mounted || !success) return;
+
+      context.read<AssignmentProvider>().getAllAssignments();
+      context.read<DashboardProvider>().loadDashboardStats();
+    });
+  }
+
+  @override
+  void dispose() {
+    _connectivityService.stopListening();
+    super.dispose();
+  }
 
   static const List<Widget> _widgetOptions = <Widget>[
     DashboardScreen(),

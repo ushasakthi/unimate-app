@@ -1,3 +1,5 @@
+import 'package:unimate_app/core/sync_status.dart';
+
 class Assignment {
   String? _sId;
   String? _userId;
@@ -15,6 +17,9 @@ class Assignment {
   int? _iV;
   int? _totalTasks;
   int? _doneTasks;
+
+  int? localId;
+  String syncStatus = SyncStatus.synced;
 
   Assignment(
       {String? sId,
@@ -116,6 +121,9 @@ class Assignment {
   set totalTasks(int? totalTasks) => _totalTasks = totalTasks;
   int? get doneTasks => _doneTasks;
   set doneTasks(int? doneTasks) => _doneTasks = doneTasks;
+
+  // get server_id or local_id for offline assignments
+  String? get assignmentId => sId ?? (localId != null ? 'local_$localId' : null);
 
   Assignment.fromJson(Map<String, dynamic> json) {
     _sId = json['_id'];

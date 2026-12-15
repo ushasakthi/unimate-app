@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:unimate_app/core/api_constants.dart';
+import 'package:unimate_app/core/network_exception.dart';
 import 'package:unimate_app/models/assignment.dart';
 
 //returns what api sends
@@ -190,9 +192,10 @@ class AssignmentService {
     Future<http.Response> Function() request,
   ) async {
     try {
+      //execute HTTP request and return response
       return await request();
     } on http.ClientException {
-      throw Exception(
+      throw NetworkException(
         'Unable to connect. Please check your internet connection.',
       );
     }
@@ -204,6 +207,23 @@ class AssignmentService {
       return jsonDecode(body);
     } on FormatException {
       throw Exception('Something went wrong. Please try again.');
+    }
+  }
+
+  //check whether backend server is reachable
+  Future<bool> isServerReachable(String token) async {
+    try {
+      final response = await http
+          .get(
+            Uri.parse("$baseUrl/auth/me"),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 90));
+      return response.statusCode < 500;
+    } on http.ClientException {
+      return false;
+    } on TimeoutException {
+      return false;
     }
   }
 }
