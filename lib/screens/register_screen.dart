@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:unimate_app/providers/auth_provider.dart';
+import 'package:unimate_app/screens/main_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -205,6 +206,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     const SnackBar(
                                       content: Text('Register successful'),
                                     ),
+                                  );
+                                  Navigator.pushReplacement( //replace the current screen
+                                    context, MaterialPageRoute(
+                                      builder: (context) => MainScreen()),
                                   );
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
