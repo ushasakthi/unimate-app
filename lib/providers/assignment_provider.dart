@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:unimate_app/data/repositories/assignment_repository.dart';
 import 'package:unimate_app/models/assignment.dart';
 
-
-class AssignmentProvider with ChangeNotifier{
+class AssignmentProvider with ChangeNotifier {
   final AssignmentRepository _assignmentRepository = AssignmentRepository();
 
   //_ private variable
@@ -24,16 +23,21 @@ class AssignmentProvider with ChangeNotifier{
 
   //getters
   List<Assignment> get assignments => _assignments;
+
   Assignment? get selectedAssignment => _selectedAssignment;
 
   String get search => _search;
+
   String get status => _status;
+
   String get priority => _priority;
 
   bool get isLoading => _isLoading;
+
   String? get errorMessage => _errorMessage;
 
   bool get isSaving => _isSaving;
+
   String? get saveError => _saveError;
 
   //when dropdown values change load assignents
@@ -59,9 +63,13 @@ class AssignmentProvider with ChangeNotifier{
     notifyListeners(); //loading has started
 
     try {
-      _assignments = await _assignmentRepository.findAllAssignments(_search, _status, _priority);
+      _assignments = await _assignmentRepository.findAllAssignments(
+        _search,
+        _status,
+        _priority,
+      );
       return true;
-    } catch(e) {
+    } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
@@ -79,7 +87,7 @@ class AssignmentProvider with ChangeNotifier{
     try {
       _selectedAssignment = await _assignmentRepository.findAssignment(id);
       return true;
-    } catch(e) {
+    } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
@@ -89,17 +97,32 @@ class AssignmentProvider with ChangeNotifier{
   }
 
   //create assignment
-  Future<bool> createAssignment(String title, String moduleName, String description,
-      String startDate, String deadline, String? targetFinishDate, String priority) async {
+  Future<bool> createAssignment(
+    String title,
+    String moduleName,
+    String description,
+    String startDate,
+    String deadline,
+    String? targetFinishDate,
+    String priority,
+  ) async {
     _isSaving = true;
     _saveError = null;
     notifyListeners(); //loading has started
 
     try {
-      _selectedAssignment = await _assignmentRepository.createAssignment(title, moduleName, description,startDate,deadline,targetFinishDate, priority);
+      _selectedAssignment = await _assignmentRepository.createAssignment(
+        title,
+        moduleName,
+        description,
+        startDate,
+        deadline,
+        targetFinishDate,
+        priority,
+      );
       await getAllAssignments();
       return true;
-    } catch(e) {
+    } catch (e) {
       _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
@@ -109,17 +132,34 @@ class AssignmentProvider with ChangeNotifier{
   }
 
   //update assignment
-  Future<bool> updateAssignment(String id, String title, String moduleName, String description,
-      String startDate, String deadline, String? targetFinishDate, String priority) async {
+  Future<bool> updateAssignment(
+    String id,
+    String title,
+    String moduleName,
+    String description,
+    String startDate,
+    String deadline,
+    String? targetFinishDate,
+    String priority,
+  ) async {
     _isSaving = true;
     _saveError = null;
     notifyListeners(); //loading has started
 
     try {
-      _selectedAssignment = await _assignmentRepository.updateAssignment(id, title, moduleName, description,startDate,deadline,targetFinishDate, priority);
+      _selectedAssignment = await _assignmentRepository.updateAssignment(
+        id,
+        title,
+        moduleName,
+        description,
+        startDate,
+        deadline,
+        targetFinishDate,
+        priority,
+      );
       await getAllAssignments();
       return true;
-    } catch(e) {
+    } catch (e) {
       _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
@@ -127,7 +167,6 @@ class AssignmentProvider with ChangeNotifier{
       notifyListeners(); //loading has finished, rebuild again
     }
   }
-
 
   //update assignment status
   Future<bool> updateAssignmentStatus(String id, String status) async {
@@ -136,10 +175,13 @@ class AssignmentProvider with ChangeNotifier{
     notifyListeners(); //loading has started
 
     try {
-      _selectedAssignment = await _assignmentRepository.updateAssignmentStatus(id, status);
+      _selectedAssignment = await _assignmentRepository.updateAssignmentStatus(
+        id,
+        status,
+      );
       await getAllAssignments();
       return true;
-    } catch(e) {
+    } catch (e) {
       _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
@@ -147,7 +189,6 @@ class AssignmentProvider with ChangeNotifier{
       notifyListeners(); //loading has finished, rebuild again
     }
   }
-
 
   //delete status
   Future<bool> deleteAssignment(String id) async {
@@ -163,7 +204,7 @@ class AssignmentProvider with ChangeNotifier{
         _selectedAssignment = null;
       }
       return true;
-    } catch(e) {
+    } catch (e) {
       _saveError = e.toString().replaceFirst('Exception: ', '');
       return false;
     } finally {
@@ -172,5 +213,16 @@ class AssignmentProvider with ChangeNotifier{
     }
   }
 
-
+  void reset() {
+    _assignments = [];
+    _selectedAssignment = null;
+    _search = '';
+    _status = '';
+    _priority = '';
+    _isLoading = false;
+    _isSaving = false;
+    _errorMessage = null;
+    _saveError = null;
+    notifyListeners();
+  }
 }

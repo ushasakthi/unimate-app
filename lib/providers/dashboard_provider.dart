@@ -35,4 +35,11 @@ class DashboardProvider with ChangeNotifier {
     }
   }
 
+  void reset() {
+    _dashboard = null;
+    _isLoading = false;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
 }
