@@ -5,6 +5,7 @@ import 'package:unimate_app/models/assignment.dart';
 import 'package:provider/provider.dart';
 import 'package:unimate_app/providers/assignment_provider.dart';
 import 'package:unimate_app/providers/dashboard_provider.dart';
+import 'package:unimate_app/screens/assignment_details_screen.dart';
 import 'package:unimate_app/widgets/deadline_progress_card.dart';
 import 'package:unimate_app/screens/add_assignment_screen.dart';
 
@@ -299,6 +300,10 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
               assignment.totalTasks ?? 0,
               assignment.doneTasks ?? 0,
             ),
+            onTap: () => AssignmentDetailsScreen.open(
+              context,
+              assignment,
+            ), //when click open detail screen
           ),
         );
       },

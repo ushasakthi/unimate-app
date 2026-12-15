@@ -115,7 +115,7 @@ class _AddAssignmentScreenState extends State<AddAssignmentScreen> {
         ),
       );
 
-      Navigator.pop(context);
+      Navigator.pop(context, true); //return to previous screen
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

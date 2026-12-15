@@ -47,6 +47,25 @@ class AssignmentDetailsProvider with ChangeNotifier {
   int get totalTasks => _tasks.length;
   int get doneTasks => _tasks.where((task) => task.isDone == true).length;
 
+  bool _hasLoadedTasks = false;
+  bool get hasLoadedTasks => _hasLoadedTasks;
+
+  bool _isDisposed = false;
+
+  //save if provider disposed or not
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
+  }
+  //if disposed dont show notification
+  @override
+  void notifyListeners() {
+    if (!_isDisposed) {
+      super.notifyListeners();
+    }
+  }
+
   //get all tasks
   Future<bool> getAllTasks(String assignmentId) async {
     _isLoadingTasks = true;
@@ -55,6 +74,7 @@ class AssignmentDetailsProvider with ChangeNotifier {
 
     try {
       _tasks = await _taskRepository.findAllTasks(assignmentId);
+      _hasLoadedTasks = true;
       return true;
     } catch (e) {
       _taskError = e.toString().replaceFirst('Exception: ', '');

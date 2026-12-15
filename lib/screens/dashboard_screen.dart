@@ -3,6 +3,7 @@ import 'package:unimate_app/core/app_colors.dart';
 import 'package:unimate_app/models/dashboard.dart';
 import 'package:provider/provider.dart';
 import 'package:unimate_app/providers/dashboard_provider.dart';
+import 'package:unimate_app/screens/assignment_details_screen.dart';
 import 'package:unimate_app/widgets/deadline_progress_card.dart';
 import 'package:unimate_app/core/assignment_helper.dart';
 
@@ -113,6 +114,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   trailing: Text(
                                     AssignmentHelper.getDeadlineText(assignment.deadline),
                                   ),
+                                  onTap: () => AssignmentDetailsScreen.open(context, assignment),
                                 );
                               }).toList(), // loop map and show result in list
                             ),
@@ -157,6 +159,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   assignment.totalTasks ?? 0,
                                   assignment.doneTasks ?? 0,
                                 ),
+                                onTap: () => AssignmentDetailsScreen.open(context, assignment),
                               );
                             }).toList(),
                           ),
